@@ -236,7 +236,7 @@ const Home = () => {
                         {/* Issue Photo */}
                         {item.photo ? (
                           <img
-                            src={`${API_URL}/${item.photo.replace(/\\/g, "/")}`}
+                            src={item.photo}
                             alt={item.category || "Reported issue"}
                             className="h-48 w-full object-cover"
                           />

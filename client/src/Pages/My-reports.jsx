@@ -208,7 +208,7 @@ const Myreport = () => {
                         <div className="sm:w-44 sm:shrink-0">
                           {item.photo ? (
                             <img
-                              src={`${API_URL}/${item.photo.replace(/\\/g, "/")}`}
+                              src={item.photo}
                               alt={item.category}
                               className="h-44 w-full rounded-xl object-cover"
                             />

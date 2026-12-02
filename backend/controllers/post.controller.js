@@ -3,29 +3,44 @@ const postModel = require("../models/post");
 
 
 const createPost = async (req, res) => {
+    try {
+        let user = await userModel.findOne({
+            email: req.user.email
+        });
 
-    let user = await userModel.findOne({
-        email: req.user.email
-    });
+        if (!user) {
+            return res.status(404).json({
+                success: false,
+                message: "User not found"
+            });
+        }
 
-    let { description,category,location } = req.body;
+        let { description, category, location } = req.body;
 
-    let post = await postModel.create({
-        user: user._id,
-        description,
-        category,
-        location,
-        photo: req.file ? req.file.path : ""
-    });
+        let post = await postModel.create({
+            user: user._id,
+            description,
+            category,
+            location,
+            photo: req.file ? req.file.path : ""
+        });
 
-    user.posts.push(post._id);
+        user.posts.push(post._id);
+        await user.save();
 
-    await user.save();
+        return res.status(200).json({
+            success: true,
+            message: "Thank you for your response"
+        });
 
-    return res.status(200).json({
-        success: true,
-        message: "Thank you for your respose"
-      });
+    } catch (error) {
+        console.log("Create post error:", error);
+
+        return res.status(500).json({
+            success: false,
+            message: error.message
+        });
+    }
 };
 
 const getMyReports = async(req,res)=>{

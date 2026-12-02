@@ -1,22 +1,28 @@
-const multer = require('multer');
-const path= require("path")
-const crypto = require("crypto");
 
+const multer = require("multer");
+const { storage } = require("../config/cloudinary");
 
-const storage = multer.diskStorage({
-  destination: function (req, file, cb) {
-    cb(null, "uploads/");
-  },
+const upload = multer({
+    storage,
+    limits: {
+        fileSize: 5 * 1024 * 1024
+    },
+    fileFilter: (req, file, cb) => {
+        const allowedTypes = [
+            "image/jpeg",
+            "image/jpg",
+            "image/png",
+            "image/webp"
+        ];
 
-  filename: function (req, file, cb) {
-    const uniqueName =
-      crypto.randomBytes(16).toString("hex") +
-      path.extname(file.originalname);
-
-    cb(null, uniqueName);
-  },
+        if (allowedTypes.includes(file.mimetype)) {
+            cb(null, true);
+        } else {
+            cb(new Error("Only JPG, PNG and WEBP images are allowed"));
+        }
+    }
 });
-
-const upload = multer({ storage });
-
+upload.onError = (err) => {
+    console.log("UPLOAD ERROR:", err);
+};
 module.exports = upload;
