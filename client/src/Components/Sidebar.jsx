@@ -26,7 +26,7 @@ const Sidebar = ({ isOpen = true }) => {
   const accountItems = [
     { name: "Profile", path: "/profile", icon: HiOutlineUser },
     { name: "Help & Support", path: "/help", icon: HiOutlineQuestionMarkCircle },
-    { name: "Chatbot", path: "/chatbot", icon: BsWechat },
+    { name: "AI Assistant", path: "/chatbot", icon: BsWechat },
   ];
 
   const handleLogout = async () => {
