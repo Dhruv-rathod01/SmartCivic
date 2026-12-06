@@ -1,10 +1,89 @@
-import { useState } from "react";
+
+import { useState, useEffect, useRef } from "react";
 import Nav from "../Components/Nav";
 import Sidebar from "../Components/Sidebar";
 import { BsWechat } from "react-icons/bs";
+import {
+  FaPaperPlane,
+  FaRobot,
+  FaUser,
+  FaTrash,
+  FaRegLightbulb,
+} from "react-icons/fa";
 
 const Chatbot = () => {
   const [sidebarOpen, setSidebarOpen] = useState(false);
+  const [input, setInput] = useState("");
+  const [loading, setLoading] = useState(false);
+
+  const initialMessage = {
+    role: "assistant",
+    content:
+      "Hello! 👋 I'm your SmartCivic AI Assistant. I can help you report civic issues, track your complaints, and answer questions about SmartCivic. How can I help you today?",
+  };
+
+  const [messages, setMessages] = useState([initialMessage]);
+
+  const bottomRef = useRef(null);
+
+  const suggestions = [
+    "How do I report an issue?",
+    "How can I track my complaint?",
+    "When will my report be resolved?",
+    "What issues can I report?",
+  ];
+
+  useEffect(() => {
+    bottomRef.current?.scrollIntoView({
+      behavior: "smooth",
+      block: "nearest",
+    });
+  }, [messages, loading]);
+
+  const sendMessage = async (text = input) => {
+    if (!text.trim() || loading) return;
+
+    const userMessage = {
+      role: "user",
+      content: text.trim(),
+    };
+
+    setMessages((prev) => [...prev, userMessage]);
+    setInput("");
+    setLoading(true);
+
+    try {
+      // Gemini API integration will be added here.
+
+      await new Promise((resolve) =>
+        setTimeout(resolve, 1000)
+      );
+
+      const botMessage = {
+        role: "assistant",
+        content:
+          "Thank you for your message! The SmartCivic AI Assistant is currently under development and will be available soon. Stay tuned!",
+      };
+
+      setMessages((prev) => [...prev, botMessage]);
+    } catch (error) {
+      setMessages((prev) => [
+        ...prev,
+        {
+          role: "assistant",
+          content:
+            "Something went wrong. Please try again.",
+        },
+      ]);
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const clearChat = () => {
+    setMessages([initialMessage]);
+    setInput("");
+  };
 
   return (
     <div className="min-h-screen w-full bg-[#0d1015] pt-16 text-white">
@@ -19,31 +98,214 @@ const Chatbot = () => {
           <Sidebar isOpen={sidebarOpen} />
         </div>
 
-        <main className="min-w-0 flex-1 p-5 text-white md:p-8 lg:p-8">
+        <main className="min-w-0 flex-1 p-5 text-white md:p-8">
+
           <h1 className="text-3xl font-bold md:text-4xl">
-            SmartCivic <span className="text-amber-400">Chatbot</span>
+            SmartCivic{" "}
+            <span className="text-amber-400">
+              AI Assistant
+            </span>
           </h1>
+
           <p className="mt-2 text-zinc-400">
             Assistant for civic reporting guidance and status help.
           </p>
 
-          <section className="mt-10 rounded-xl border border-zinc-800 bg-[#131720] p-10 text-center md:p-16">
-            <div className="mx-auto mb-5 flex h-16 w-16 items-center justify-center rounded-2xl border border-amber-400/25 bg-amber-400/10 text-amber-400">
-              <BsWechat className="text-3xl" />
+          <section className="mt-8 flex h-[70vh] min-h-[450px] flex-col overflow-hidden rounded-2xl border border-zinc-800 bg-[#131720]">
+
+            {/* Chat Header */}
+
+            <div className="flex items-center justify-between border-b border-zinc-800 p-4 md:px-6">
+
+              <div className="flex items-center gap-3">
+
+                <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border border-amber-400/25 bg-amber-400/10 text-amber-400">
+                  <BsWechat className="text-2xl" />
+                </div>
+
+                <div>
+                  <h2 className="font-semibold text-white">
+                    SmartCivic Assistant
+                  </h2>
+
+                  <div className="mt-1 flex items-center gap-2 text-xs text-zinc-400">
+                    <span className="h-2 w-2 rounded-full bg-green-400"></span>
+                    Assistant Interface
+                  </div>
+                </div>
+
+              </div>
+
+              <button
+                onClick={clearChat}
+                disabled={loading}
+                title="Clear conversation"
+                className="flex items-center gap-2 rounded-lg border border-zinc-800 px-3 py-2 text-sm text-zinc-400 transition hover:border-red-500/40 hover:bg-red-500/10 hover:text-red-400 disabled:opacity-40"
+              >
+                <FaTrash className="text-xs" />
+                <span className="hidden sm:inline">
+                  Clear Chat
+                </span>
+              </button>
+
             </div>
 
-            <span className="inline-block rounded-full border border-amber-400/20 bg-amber-400/10 px-3.5 py-1 text-xs font-semibold uppercase tracking-wider text-amber-300">
-              In Development
-            </span>
+            {/* Chat Messages */}
 
-            <h2 className="mt-4 text-2xl font-bold text-white md:text-3xl">
-              Coming Soon
-            </h2>
+            <div className="flex-1 space-y-6 overflow-y-auto bg-[#0d1015] p-4 md:p-6">
 
-            <p className="mx-auto mt-2.5 max-w-md text-sm leading-6 text-zinc-400 md:text-base">
-              We are building the SmartCivic virtual assistant to help citizens report issues faster and check updates effortlessly.
-            </p>
+              {messages.map((message, index) => (
+                <div
+                  key={index}
+                  className={`flex items-start gap-3 ${
+                    message.role === "user"
+                      ? "flex-row-reverse"
+                      : ""
+                  }`}
+                >
+
+                  <div
+                    className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-xl ${
+                      message.role === "user"
+                        ? "bg-zinc-800 text-zinc-300"
+                        : "border border-amber-400/20 bg-amber-400/10 text-amber-400"
+                    }`}
+                  >
+                    {message.role === "user" ? (
+                      <FaUser className="text-sm" />
+                    ) : (
+                      <FaRobot />
+                    )}
+                  </div>
+
+                  <div className="max-w-[85%] md:max-w-[75%]">
+
+                    <p
+                      className={`mb-1.5 text-xs text-zinc-500 ${
+                        message.role === "user"
+                          ? "text-right"
+                          : ""
+                      }`}
+                    >
+                      {message.role === "user"
+                        ? "You"
+                        : "SmartCivic AI"}
+                    </p>
+
+                    <div
+                      className={`whitespace-pre-wrap break-words rounded-2xl px-4 py-3 text-sm leading-7 md:text-base ${
+                        message.role === "user"
+                          ? "rounded-tr-sm bg-amber-400 font-medium text-[#0d1015]"
+                          : "rounded-tl-sm border border-zinc-800 bg-[#191e27] text-zinc-200"
+                      }`}
+                    >
+                      {message.content}
+                    </div>
+
+                  </div>
+                </div>
+              ))}
+
+              {/* Suggested Questions */}
+
+              {messages.length === 1 && !loading && (
+                <div className="pt-4 md:pl-12">
+
+                  <div className="mb-3 flex items-center gap-2 text-sm text-zinc-400">
+                    <FaRegLightbulb className="text-amber-400" />
+                    Suggested Questions
+                  </div>
+
+                  <div className="grid max-w-2xl grid-cols-1 gap-3 sm:grid-cols-2">
+
+                    {suggestions.map((question) => (
+                      <button
+                        key={question}
+                        onClick={() => sendMessage(question)}
+                        className="rounded-xl border border-zinc-800 bg-[#131720] px-4 py-3 text-left text-sm text-zinc-300 transition hover:border-amber-400/50 hover:bg-amber-400/5 hover:text-amber-400"
+                      >
+                        {question}
+                      </button>
+                    ))}
+
+                  </div>
+                </div>
+              )}
+
+              {/* Typing Indicator */}
+
+              {loading && (
+                <div className="flex items-center gap-3">
+
+                  <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-amber-400/10 text-amber-400">
+                    <FaRobot />
+                  </div>
+
+                  <div className="flex items-center gap-1.5 rounded-xl border border-zinc-800 bg-[#191e27] px-5 py-4">
+
+                    {[0, 1, 2].map((dot) => (
+                      <span
+                        key={dot}
+                        className="h-2 w-2 animate-bounce rounded-full bg-amber-400"
+                        style={{
+                          animationDelay: `${dot * 150}ms`,
+                        }}
+                      />
+                    ))}
+
+                  </div>
+                </div>
+              )}
+
+              <div ref={bottomRef} />
+
+            </div>
+
+            {/* Message Input */}
+
+            <div className="border-t border-zinc-800 bg-[#131720] p-4 md:px-6">
+
+              <form
+                onSubmit={(e) => {
+                  e.preventDefault();
+                  sendMessage();
+                }}
+                className="flex items-center gap-3 rounded-xl border border-zinc-700 bg-[#0d1015] p-2 transition focus-within:border-amber-400/60"
+              >
+
+                <input
+                  type="text"
+                  value={input}
+                  onChange={(e) => setInput(e.target.value)}
+                  placeholder="Ask anything about SmartCivic..."
+                  maxLength={1000}
+                  aria-label="Chat message"
+                  className="min-w-0 flex-1 bg-transparent px-3 py-2 text-sm text-white outline-none placeholder:text-zinc-500 md:text-base"
+                />
+
+                <button
+                  type="submit"
+                  disabled={!input.trim() || loading}
+                  aria-label="Send message"
+                  className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg bg-amber-400 text-[#0d1015] transition hover:bg-amber-300 disabled:cursor-not-allowed disabled:opacity-40"
+                >
+                  <FaPaperPlane />
+                </button>
+
+              </form>
+
+              <p className="mt-3 text-center text-xs text-zinc-500">
+                SmartCivic AI may make mistakes. Please verify important information.
+              </p>
+
+            </div>
+
           </section>
+
+          <p className="mt-4 text-center text-xs text-zinc-500">
+            Powered by SmartCivic · Building better communities together.
+          </p>
+
         </main>
       </div>
     </div>
