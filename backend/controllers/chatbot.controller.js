@@ -1,3 +1,4 @@
+const postModel = require("../models/post");
 const { GoogleGenAI } = require("@google/genai");
 
 const ai = new GoogleGenAI({
@@ -17,6 +18,26 @@ const chatbot = async(req,res)=>{
                 message:"Please enter a valid message"
             });
         }
+        const reports = await postModel.find({
+    user: req.user.userid
+}).select("category status date -_id")
+  .sort({ date: -1 })
+  .lean();
+  const reportStats = {
+    total: reports.length,
+
+    pending: reports.filter(
+        report => report.status === "Pending"
+    ).length,
+
+    inProgress: reports.filter(
+        report => report.status === "In Progress"
+    ).length,
+
+    resolved: reports.filter(
+        report => report.status === "Resolved"
+    ).length
+};
 
         const response = await ai.models.generateContent({
             model: "gemini-3.1-flash-lite",
@@ -62,7 +83,11 @@ const chatbot = async(req,res)=>{
             - Respond in English, Hindi or Hinglish.
             - Keep answers simple, helpful and concise.
             - Never invent complaint status or resolution dates.
-            - You currently have no access to live complaint data.
+            - Current logged-in user's complaint statistics:
+            - Total complaints: ${reportStats.total}
+            - Pending complaints: ${reportStats.pending}
+            - In Progress complaints: ${reportStats.inProgress}
+            - Resolved complaints: ${reportStats.resolved}
             - Direct users to My Reports for complaint status.
             - For immediate danger, advise contacting emergency services.
             - Never request passwords or sensitive information.
@@ -86,4 +111,5 @@ console.error("Error Status:", error.status);
     }
 
 } ;
+
 module.exports = { chatbot };
