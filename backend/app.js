@@ -11,6 +11,7 @@ const authRoutes = require("./routes/auth.routes");
 const userRoutes = require("./routes/user.routes");
 const postRoutes = require("./routes/post.routes");
 const googleRoutes = require("./routes/google.routes");
+const chatbotRoutes = require("./routes/chatbot.routes");
 const app = express();
 
 app.use(express.json());
@@ -37,7 +38,7 @@ app.use("/", googleRoutes);
 app.use("/", authRoutes);
 app.use("/", userRoutes);
 app.use("/", postRoutes);
-
+app.use("/", chatbotRoutes);
 
 
 const PORT = process.env.PORT || 3000;
