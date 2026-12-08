@@ -48,7 +48,7 @@ const Nav = ({ onMenuClick }) => {
       await axios.get(`${API_URL}/logout`, {
         withCredentials: true,
       });
-
+ sessionStorage.removeItem("smartcivicChat");
       setProfileOpen(false);
       navigate("/login");
     } catch (error) {

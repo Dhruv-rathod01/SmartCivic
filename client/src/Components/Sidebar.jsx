@@ -37,7 +37,7 @@ const Sidebar = ({ isOpen = true }) => {
       const response = await axios.get(`${API_URL}/logout`, {
         withCredentials: true,
       });
-
+       sessionStorage.removeItem("smartcivicChat");
       if (response.data.success) {
         navigate("/login", { replace: true });
       }

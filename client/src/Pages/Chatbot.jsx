@@ -23,8 +23,17 @@ const Chatbot = () => {
       "Hello! 👋 I'm your SmartCivic AI Assistant. I can help you report civic issues, track your complaints, and answer questions about SmartCivic. How can I help you today?",
   };
 
-  const [messages, setMessages] = useState([initialMessage]);
+  const [messages, setMessages] = useState(() => {
+  const savedChat = sessionStorage.getItem("smartcivicChat");
 
+  return savedChat ? JSON.parse(savedChat) : [initialMessage];
+});
+useEffect(() => {
+  sessionStorage.setItem(
+    "smartcivicChat",
+    JSON.stringify(messages)
+  );
+}, [messages]);
   const bottomRef = useRef(null);
 
   const suggestions = [
