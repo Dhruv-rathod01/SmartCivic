@@ -1,4 +1,4 @@
-
+import axios from "axios";
 import { useState, useEffect, useRef } from "react";
 import Nav from "../Components/Nav";
 import Sidebar from "../Components/Sidebar";
@@ -12,6 +12,7 @@ import {
 } from "react-icons/fa";
 
 const Chatbot = () => {
+  const API_URL = import.meta.env.VITE_API_URL;
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const [input, setInput] = useState("");
   const [loading, setLoading] = useState(false);
@@ -53,19 +54,23 @@ const Chatbot = () => {
     setLoading(true);
 
     try {
-      // Gemini API integration will be added here.
+      
+     const response = await axios.post(
+      `${API_URL}/chatbot`,
+      {
+        message: text.trim(),
+      },
+      {
+        withCredentials: true,
+      }
+    );
 
-      await new Promise((resolve) =>
-        setTimeout(resolve, 1000)
-      );
+    const botMessage = {
+      role: "assistant",
+      content: response.data.reply,
+    };
 
-      const botMessage = {
-        role: "assistant",
-        content:
-          "Thank you for your message! The SmartCivic AI Assistant is currently under development and will be available soon. Stay tuned!",
-      };
-
-      setMessages((prev) => [...prev, botMessage]);
+    setMessages((prev) => [...prev, botMessage]);
     } catch (error) {
       setMessages((prev) => [
         ...prev,
