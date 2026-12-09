@@ -10,6 +10,7 @@ import {
   FaTrash,
   FaRegLightbulb,
    FaMicrophone ,
+   FaVolumeUp,
 } from "react-icons/fa";
 
 
@@ -115,6 +116,9 @@ useEffect(() => {
      recognition.interimResults = false;
      recognition.onstart = () => {
         setListening(true);
+        const audio = new Audio("/audio/mic-start.wav");
+        audio.volume = 0.5;
+        audio.play().catch(console.error);
       };
       recognition.onresult = (event) => {
     const transcript = event.results[0][0].transcript;
