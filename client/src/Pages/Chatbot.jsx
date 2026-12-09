@@ -9,13 +9,16 @@ import {
   FaUser,
   FaTrash,
   FaRegLightbulb,
+   FaMicrophone ,
 } from "react-icons/fa";
+
 
 const Chatbot = () => {
   const API_URL = import.meta.env.VITE_API_URL;
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const [input, setInput] = useState("");
   const [loading, setLoading] = useState(false);
+  const [listening, setListening] = useState(false);
 
   const initialMessage = {
     role: "assistant",
@@ -98,7 +101,43 @@ useEffect(() => {
     setMessages([initialMessage]);
     setInput("");
   };
+    const startListening = ()=>{
+      const SpeechRecognition = 
+       window.SpeechRecognition ||
+    window.webkitSpeechRecognition;
+     if(!SpeechRecognition){
+      alert("Voice input is not supported in this browser.");
+     }
+     if(listening) return true;
+     const recognition = new SpeechRecognition();
+     recognition.lang = "en-IN";
+     recognition.continuous = false;
+     recognition.interimResults = false;
+     recognition.onstart = () => {
+        setListening(true);
+      };
+      recognition.onresult = (event) => {
+    const transcript = event.results[0][0].transcript;
+    setInput(transcript);
+  };
 
+  recognition.onend = () => {
+    setListening(false);
+  };
+
+  recognition.onerror = (event) => {
+     
+    setListening(false);
+     if (event.error === "network" ||
+      event.error === "service-not-allowed") {
+    alert("Voice input is unavailable. Please try Google Chrome.");
+  } else if (event.error === "not-allowed") {
+    alert("Please allow microphone permission.");
+  }
+  };
+
+  recognition.start();
+    }
   return (
     <div className="min-h-screen w-full bg-[#0d1015] pt-16 text-white">
       <Nav onMenuClick={() => setSidebarOpen(!sidebarOpen)} />
@@ -164,7 +203,7 @@ useEffect(() => {
 
             </div>
 
-            {/* Chat Messages */}
+           
 
             <div className="flex-1 space-y-6 overflow-y-auto bg-[#0d1015] p-4 md:p-6">
 
@@ -275,7 +314,7 @@ useEffect(() => {
 
             </div>
 
-            {/* Message Input */}
+           
 
             <div className="border-t border-zinc-800 bg-[#131720] p-4 md:px-6">
 
@@ -296,6 +335,17 @@ useEffect(() => {
                   aria-label="Chat message"
                   className="min-w-0 flex-1 bg-transparent px-3 py-2 text-sm text-white outline-none placeholder:text-zinc-500 md:text-base"
                 />
+                  <button
+                  type="button"
+                  onClick={startListening}
+                  disabled={listening || loading}
+                  title="voice input"
+                  > <FaMicrophone   className={`cursor-pointer text-xl transition-all duration-300 hover:scale-110 ${
+                    listening
+                      ? "animate-pulse text-red-500"
+                      : "text-zinc-400 hover:text-amber-400"
+                  }`}/>
+                  </button>
 
                 <button
                   type="submit"
