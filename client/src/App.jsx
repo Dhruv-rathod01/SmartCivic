@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useState } from "react";
 import Login from "./Pages/Login";
 import Home from "./Pages/Home";
 import Register from "./Pages/Register";
@@ -9,6 +9,8 @@ import Myreport from "./Pages/My-reports";
 import Help from "./Pages/Help";
 import Complain from "./Pages/Complain";
 import Chatbot from "./Pages/Chatbot";
+import EmergencyCall from "./Components/EmergencyCall";
+
 
 import {
   Routes,
@@ -23,18 +25,32 @@ import FloatingChatbot from "./Components/FloatingChatbot";
 
 const ChatLayout = () => {
   const location = useLocation();
+  const [activePopup, setActivePopup] = useState(null);
 
   return (
     <>
       <Outlet />
 
       {location.pathname !== "/chatbot" && (
-        <FloatingChatbot />
+        <>
+          <FloatingChatbot
+            isOpen={activePopup === "chat"}
+            setIsOpen={(open) =>
+              setActivePopup(open ? "chat" : null)
+            }
+          />
+
+          <EmergencyCall
+            isOpen={activePopup === "call"}
+            setIsOpen={(open) =>
+              setActivePopup(open ? "call" : null)
+            }
+          />
+        </>
       )}
     </>
   );
 };
-
 const App = () => {
   return (
     <div className="min-h-screen bg-zinc-900 flex items-center justify-center">
@@ -47,7 +63,7 @@ const App = () => {
         <Route path="/Register" element={<Register />} />
 
         <Route element={<ProtectedRoute />}>
-
+          
           <Route element={<ChatLayout />}>
 
             <Route path="/home" element={<Home />} />
@@ -61,7 +77,7 @@ const App = () => {
           </Route>
 
         </Route>
-
+        
       </Routes>
     </div>
   );

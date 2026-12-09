@@ -10,10 +10,10 @@ import {
 import { HiSparkles } from "react-icons/hi";
 import { Link } from "react-router-dom";
 
-const FloatingChatbot = () => {
+const FloatingChatbot = ({ isOpen, setIsOpen }) => {
   const API_URL = import.meta.env.VITE_API_URL;
 
-  const [isOpen, setIsOpen] = useState(false);
+  
   const [input, setInput] = useState("");
   const [loading, setLoading] = useState(false);
 
@@ -79,7 +79,7 @@ const FloatingChatbot = () => {
   };
 
   return (
-    <div className="fixed bottom-18 right-8 z-50">
+    <div className="fixed bottom-12 right-8 z-50">
 
     
 
