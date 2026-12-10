@@ -181,13 +181,13 @@ const Profile = () => {
 
           {/* Identity Summary Card */}
           {loading ? (
-            <div className="animate-pulse rounded-2xl border border-zinc-800 bg-[#131720] p-6">
-              <div className="flex items-center gap-5">
-                <div className="h-20 w-20 rounded-full bg-zinc-800" />
+            <div className="animate-pulse rounded-2xl border border-zinc-800 bg-[#131720] p-4 md:p-6">
+              <div className="flex w-full min-w-0 items-center gap-3 md:w-auto md:gap-5">
+                <div className="h-16 w-16 md:h-20 md:w-20 rounded-full bg-zinc-800" />
                 <div className="space-y-3">
                   <div className="h-5 w-40 rounded bg-zinc-800" />
                   <div className="h-3 w-32 rounded bg-zinc-800" />
-                  <div className="h-3 w-48 rounded bg-zinc-800" />
+                  <div className="h-3 w-32 rounded md:w-48 bg-zinc-800" />
                 </div>
               </div>
             </div>
@@ -203,7 +203,7 @@ const Profile = () => {
 
                   <div className="mt-2 min-w-0">
                     <div className="flex flex-wrap items-center gap-2.5">
-                      <h2 className="truncate text-xl font-bold text-white">
+                      <h2 className="break-words text-lg font-bold text-white md:truncate md:text-xl">
                         {user.name}
                       </h2>
                       <span className="rounded-md border border-emerald-500/20 bg-emerald-500/10 px-2.5 py-0.5 text-xs font-medium text-emerald-400">
@@ -221,11 +221,11 @@ const Profile = () => {
                   </div>
                 </div>
 
-               <div className="grid w-full grid-cols-2 gap-2 md:flex md:w-auto md:flex-wrap md:items-center md:gap-3">
+                <div className="grid w-full grid-cols-2 gap-2 md:flex md:w-auto md:flex-wrap md:items-center md:gap-3">
                   <button
                     type="button"
                     onClick={openEditModal}
-                    className="inline-flex cursor-pointer items-center gap-2 rounded-xl border border-zinc-700 bg-[#0d1015] px-2 md:px-4 py-2.5 text-sm font-medium text-white transition hover:border-amber-400/60 hover:text-amber-300"
+                    className="inline-flex min-w-0 cursor-pointer items-center justify-center gap-2 rounded-xl border border-zinc-700 bg-[#0d1015] px-2 py-2.5 text-xs md:px-4 md:text-sm font-medium text-white transition hover:border-amber-400/60 hover:text-amber-300"
                   >
                     <FaEdit className="text-amber-400" />
                     <span>Edit Profile</span>
@@ -234,7 +234,7 @@ const Profile = () => {
                   <button
                     type="button"
                     onClick={openPasswordModal}
-                    className="inline-flex cursor-pointer items-center gap-2 rounded-xl bg-amber-400 px-4 py-2.5 text-sm font-semibold text-zinc-950 transition hover:bg-amber-300"
+                    className="inline-flex min-w-0 cursor-pointer items-center justify-center gap-2 rounded-xl bg-amber-400 px-2 py-2.5 text-xs md:px-4 md:text-sm font-semibold text-zinc-950 transition hover:bg-amber-300"
                   >
                     <FaUnlockAlt className="text-sm" />
                     <span>Change Password</span>
@@ -253,27 +253,27 @@ const Profile = () => {
             </h2>
 
             <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
-              <div className="rounded-2xl border border-zinc-800 bg-[#131720] p-5">
+              <div className="rounded-2xl border border-zinc-800 bg-[#131720] p-4 md:p-5">
                 <div className="mb-2 flex items-center justify-between text-sm text-zinc-400">
                   <span>Full Name</span>
                   <FaIdBadge className="text-base text-amber-400" />
                 </div>
-                <h3 className="text-lg font-bold text-white">
+                <h3 className="break-words text-lg font-bold text-white">
                   {user?.name || "Not available"}
                 </h3>
               </div>
 
-              <div className="rounded-2xl border border-zinc-800 bg-[#131720] p-5">
+              <div className="rounded-2xl border border-zinc-800 bg-[#131720] p-4 md:p-5">
                 <div className="mb-2 flex items-center justify-between text-sm text-zinc-400">
                   <span>Username</span>
                   <FaUserCircle className="text-base text-amber-400" />
                 </div>
-                <h3 className="text-lg font-bold text-white">
+                <h3 className="break-words text-lg font-bold text-white">
                   @{user?.username || "Not available"}
                 </h3>
               </div>
 
-              <div className="rounded-2xl border border-zinc-800 bg-[#131720] p-5">
+              <div className="rounded-2xl border border-zinc-800 bg-[#131720] p-4 md:p-5">
                 <div className="mb-2 flex items-center justify-between text-sm text-zinc-400">
                   <span>Email Address</span>
                   <FaEnvelope className="text-base text-amber-400" />
@@ -283,7 +283,7 @@ const Profile = () => {
                 </h3>
               </div>
 
-              <div className="rounded-2xl border border-zinc-800 bg-[#131720] p-5">
+              <div className="rounded-2xl border border-zinc-800 bg-[#131720] p-4 md:p-5">
                 <div className="mb-2 flex items-center justify-between text-sm text-zinc-400">
                   <span>Account Type</span>
                   <FaShieldAlt className="text-base text-amber-400" />
@@ -304,7 +304,7 @@ const Profile = () => {
             <button
               type="button"
               onClick={openEditModal}
-              className="mb-3 flex w-full cursor-pointer items-center justify-between rounded-2xl border border-zinc-800 bg-[#131720] p-5 text-left transition hover:border-amber-400/50"
+              className="mb-3 flex w-full cursor-pointer items-center justify-between rounded-2xl border border-zinc-800 bg-[#131720] p-4 md:p-5 text-left transition hover:border-amber-400/50"
             >
               <div className="flex items-center gap-4">
                 <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-amber-400/10">
@@ -323,7 +323,7 @@ const Profile = () => {
             <button
               type="button"
               onClick={openPasswordModal}
-              className="flex w-full cursor-pointer items-center justify-between rounded-2xl border border-zinc-800 bg-[#131720] p-5 text-left transition hover:border-amber-400/50"
+              className="flex w-full cursor-pointer items-center justify-between rounded-2xl border border-zinc-800 bg-[#131720] p-4 md:p-5 text-left transition hover:border-amber-400/50"
             >
               <div className="flex items-center gap-4">
                 <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-amber-400/10">
@@ -342,10 +342,10 @@ const Profile = () => {
 
           {/* Edit Profile Modal */}
           {editOpen && (
-            <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 p-4">
+            <div className="fixed inset-0 z-[60] flex items-center justify-center bg-black/70 p-4">
               <form
                 onSubmit={handleEditProfile}
-                className="w-full max-w-md rounded-2xl border border-zinc-800 bg-[#131720] p-6"
+                className="max-h-[90dvh] w-full max-w-md overflow-y-auto rounded-2xl border border-zinc-800 bg-[#131720] p-4 md:p-6"
               >
                 <div className="mb-6 flex items-center justify-between">
                   <h2 className="text-xl font-bold text-white">Edit Profile</h2>
@@ -423,10 +423,10 @@ const Profile = () => {
 
           {/* Change Password Modal */}
           {passwordOpen && (
-            <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 p-4">
+            <div className="fixed inset-0 z-[60] flex items-center justify-center bg-black/70 p-4">
               <form
                 onSubmit={handleChangePassword}
-                className="w-full max-w-md rounded-2xl border border-zinc-800 bg-[#131720] p-6"
+                className="max-h-[90dvh] w-full max-w-md overflow-y-auto rounded-2xl border border-zinc-800 bg-[#131720] p-4 md:p-6"
               >
                 <div className="mb-6 flex items-center justify-between">
                   <h2 className="text-xl font-bold text-white">
