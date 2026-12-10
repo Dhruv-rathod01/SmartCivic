@@ -60,14 +60,14 @@ const Nav = ({ onMenuClick }) => {
     <nav className="fixed left-0 right-0 top-0 z-50 flex h-16 items-center justify-between border-b border-zinc-800/80 bg-[#0f131a] px-4 sm:px-6 text-zinc-100 select-none">
 
       <div className="flex items-center gap-3.5">
-        <button
-          type="button"
-          onClick={onMenuClick}
-          aria-label="Toggle sidebar"
-          className="flex h-9 w-9 cursor-pointer items-center justify-center rounded-lg border border-transparent text-zinc-400 transition hover:border-zinc-700/80 hover:bg-zinc-800/80 hover:text-white"
-        >
-          <FaBars className="text-base" />
-        </button>
+            <button
+        type="button"
+        onClick={onMenuClick}
+        aria-label="Toggle sidebar"
+        className="hidden md:flex h-9 w-9 cursor-pointer items-center justify-center rounded-lg border border-transparent text-zinc-400 transition hover:border-zinc-700/80 hover:bg-zinc-800/80 hover:text-white"
+      >
+        <FaBars className="text-base" />
+      </button>
 
         <Link to="/home" className="flex items-center gap-2.5">
           <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-amber-400 text-zinc-950">

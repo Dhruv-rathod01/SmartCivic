@@ -10,7 +10,7 @@ import Help from "./Pages/Help";
 import Complain from "./Pages/Complain";
 import Chatbot from "./Pages/Chatbot";
 import EmergencyCall from "./Components/EmergencyCall";
-
+import MobileNav from "./Components/MobileNav";
 
 import {
   Routes,
@@ -29,7 +29,11 @@ const ChatLayout = () => {
 
   return (
     <>
-      <Outlet />
+      <div className="w-full pb-24 md:pb-0">
+        <Outlet />
+      </div>
+
+      <MobileNav />
 
       {location.pathname !== "/chatbot" && (
         <>

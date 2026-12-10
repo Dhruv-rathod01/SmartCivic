@@ -94,9 +94,9 @@ const Sidebar = ({ isOpen = true }) => {
 
   return (
     <aside
-      className={`fixed left-0 top-16 z-40 flex h-[calc(100vh-4rem)] select-none flex-col justify-between border-r border-zinc-800/80 bg-[#0f131a] py-5 text-zinc-100 transition-all duration-300 ${
-        isOpen ? "w-60 px-4" : "w-20 px-3"
-      }`}
+        className={`fixed left-0 top-16 z-40 hidden h-[calc(100dvh-4rem)] select-none flex-col justify-between border-r border-zinc-800/80 bg-[#0f131a] py-5 text-zinc-100 transition-all duration-300 md:flex ${
+    isOpen ? "w-60 px-4" : "w-20 px-3"
+  }`}
     >
       {/* TOP: Grouped Navigation */}
       <div className="space-y-6">

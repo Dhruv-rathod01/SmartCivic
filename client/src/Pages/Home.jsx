@@ -95,8 +95,8 @@ const Home = () => {
 
       <div className="flex">
         <div
-          className={`shrink-0 transition-all duration-300 ${
-            sidebarOpen ? "w-60" : "w-20"
+          className={`w-0 shrink-0 transition-all duration-300 ${
+            sidebarOpen ? "md:w-60" : "md:w-20"
           }`}
         >
           <Sidebar isOpen={sidebarOpen} />

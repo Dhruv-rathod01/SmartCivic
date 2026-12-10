@@ -11,7 +11,7 @@ const EmergencyCall = ({ isOpen, setIsOpen }) => {
   ];
 
   return (
-    <div className="fixed bottom-12 right-8 z-50">
+    <div className="fixed bottom-40 right-3 z-50 md:bottom-28 md:right-6">
 
       {isOpen && (
         <div className="absolute bottom-16 right-0 w-72 rounded-2xl border border-zinc-700 bg-[#131720] p-4 text-white shadow-2xl">
@@ -54,7 +54,7 @@ const EmergencyCall = ({ isOpen, setIsOpen }) => {
       <button
         onClick={() => setIsOpen(!isOpen)}
         aria-label={isOpen ? "Close helpline" : "Emergency helpline"}
-        className="flex h-14 w-14 cursor-pointer items-center justify-center rounded-full bg-red-500 text-xl text-white shadow-lg shadow-red-500/20 transition-all duration-300 hover:scale-110 hover:bg-red-400"
+        className="flex h-11 w-11 md:h-14 md:w-14 cursor-pointer items-center justify-center rounded-full bg-red-500 text-xl text-white shadow-lg shadow-red-500/20 transition-all duration-300 hover:scale-110 hover:bg-red-400"
       >
         {isOpen ? <FaTimes /> : <FaPhoneAlt />}
       </button>
