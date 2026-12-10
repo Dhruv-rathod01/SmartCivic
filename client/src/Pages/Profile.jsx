@@ -160,7 +160,7 @@ const Profile = () => {
   <Sidebar isOpen={sidebarOpen} />
 </div>
 
-        <main className="min-w-0 flex-1 p-6 text-white md:p-10">
+        <main className="min-w-0 flex-1 p-4 text-white md:p-10">
           {/* Page Header */}
           <div className="mb-8">
             <div className="flex flex-wrap items-center justify-between gap-4">
@@ -192,10 +192,10 @@ const Profile = () => {
               </div>
             </div>
           ) : user ? (
-            <section className="rounded-2xl border border-zinc-800 bg-[#131720] p-6">
+            <section className="rounded-2xl border border-zinc-800 bg-[#131720] p-4 md:p-6">
               <div className="flex flex-wrap items-center justify-between gap-4">
-                <div className="flex items-center gap-5">
-                  <div className="flex h-20 w-20 shrink-0 items-center justify-center rounded-full border border-amber-400/30 bg-amber-400/15">
+                <div className="flex w-full min-w-0 items-center gap-3 md:w-auto md:gap-5">
+                  <div className="flex h-16 w-16 md:h-20 md:w-20 shrink-0 items-center justify-center rounded-full border border-amber-400/30 bg-amber-400/15">
                     <span className="text-3xl font-bold text-amber-400">
                       {user.name?.charAt(0).toUpperCase() || "C"}
                     </span>
@@ -221,11 +221,11 @@ const Profile = () => {
                   </div>
                 </div>
 
-                <div className="flex flex-wrap items-center gap-3">
+               <div className="grid w-full grid-cols-2 gap-2 md:flex md:w-auto md:flex-wrap md:items-center md:gap-3">
                   <button
                     type="button"
                     onClick={openEditModal}
-                    className="inline-flex cursor-pointer items-center gap-2 rounded-xl border border-zinc-700 bg-[#0d1015] px-4 py-2.5 text-sm font-medium text-white transition hover:border-amber-400/60 hover:text-amber-300"
+                    className="inline-flex cursor-pointer items-center gap-2 rounded-xl border border-zinc-700 bg-[#0d1015] px-2 md:px-4 py-2.5 text-sm font-medium text-white transition hover:border-amber-400/60 hover:text-amber-300"
                   >
                     <FaEdit className="text-amber-400" />
                     <span>Edit Profile</span>

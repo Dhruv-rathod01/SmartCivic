@@ -29,7 +29,7 @@ const ChatLayout = () => {
 
   return (
     <>
-      <div className="w-full pb-24 md:pb-0">
+      <div className="w-full bg-[#0d1015] pb-24 md:pb-0">
         <Outlet />
       </div>
 
