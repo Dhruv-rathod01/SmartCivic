@@ -6,7 +6,7 @@ import {
   HiOutlineClipboardDocumentList,
   HiOutlineUser,
 } from "react-icons/hi2";
-
+import { BsWechat } from "react-icons/bs";
 const MobileNav = () => {
   const location = useLocation();
 
@@ -15,6 +15,7 @@ const MobileNav = () => {
     { name: "Report", path: "/report-issue", icon: HiOutlineDocumentPlus },
     { name: "My Reports", path: "/my-reports", icon: HiOutlineClipboardDocumentList },
     { name: "Profile", path: "/profile", icon: HiOutlineUser },
+    { name: "AI Assistant", path: "/chatbot", icon: BsWechat },
   ];
 
   return (
