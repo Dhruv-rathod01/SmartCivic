@@ -79,7 +79,7 @@ const FloatingChatbot = ({ isOpen, setIsOpen }) => {
   };
 
   return (
-    <div className="fixed bottom-12 right-8 z-50">
+    <div className="fixed bottom-32 right-8 z-50">
 
     
 
@@ -215,7 +215,7 @@ const FloatingChatbot = ({ isOpen, setIsOpen }) => {
           aria-label={isOpen ? "Close assistant" : "Open assistant"}
           className="flex h-14 w-14 cursor-pointer items-center justify-center rounded-full bg-amber-400 text-2xl text-black shadow-lg shadow-amber-400/20 transition-all duration-300 hover:scale-110 hover:bg-amber-300"
         >
-          {isOpen ? <FaTimes /> : <HiSparkles  />}
+          {isOpen ? <FaTimes /> : < FaRobot   />}
         </button>
       </div>
 
