@@ -20,7 +20,7 @@ const MobileNav = () => {
   ];
 
   return (
-    <nav className="fixed bottom-0 left-0 z-40 flex w-full items-end justify-around overflow-visible border-t border-zinc-800 bg-[#0f131a] px-2 pt-2 pb-[calc(0.5rem+env(safe-area-inset-bottom))] md:hidden">
+    <nav className="fixed  bottom-0 left-0 z-40 flex w-full items-end justify-around overflow-visible border-t border-zinc-800 bg-[#0f131a] px-2 pt-2 pb-[calc(0.5rem+env(safe-area-inset-bottom))] md:hidden">
 
       {navItems.map((item) => {
         const Icon = item.icon;

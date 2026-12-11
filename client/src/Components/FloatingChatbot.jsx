@@ -79,7 +79,7 @@ const FloatingChatbot = ({ isOpen, setIsOpen }) => {
   };
 
   return (
-    <div className="fixed bottom-24 right-3 z-50 md:bottom-12 md:right-6">
+    <div className="fixed hidden md:block bottom-24 right-3 z-50 md:bottom-12 md:right-6">
 
     
 

@@ -11,7 +11,7 @@ const EmergencyCall = ({ isOpen, setIsOpen }) => {
   ];
 
   return (
-    <div className="fixed bottom-40 right-3 z-50 md:bottom-28 md:right-6">
+   <div className="fixed bottom-24 right-3 z-50 md:bottom-12 md:right-6">
 
       {isOpen && (
         <div className="absolute bottom-16 right-0 w-72 rounded-2xl border border-zinc-700 bg-[#131720] p-4 text-white shadow-2xl">
