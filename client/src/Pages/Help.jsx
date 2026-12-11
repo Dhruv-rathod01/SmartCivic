@@ -85,7 +85,7 @@ const Help = () => {
         >
           <Sidebar isOpen={sidebarOpen} />
         </div>
-
+        
         <main className="min-w-0 flex-1 p-6 text-white md:p-10">
           {/* Header */}
           <div className="mb-8">
