@@ -46,7 +46,7 @@ With AI-powered assistance, secure authentication, cloud-based image storage, an
 Secure user authentication with traditional login and Google OAuth 2.0 integration.
 
 <div align="center">
-  <img src="./screenshots/SmartCivic.png.webp" alt="SmartCivic Login Page" width="100%" />
+  <img src="./screenshots/SmartCivic.png" alt="SmartCivic Login Page" width="100%" />
 </div>
 
 ### 🏠 Community Dashboard
@@ -54,7 +54,7 @@ Secure user authentication with traditional login and Google OAuth 2.0 integrati
 Explore reported civic issues, search complaints, and interact with community reports.
 
 <div align="center">
-  <img src="./screenshots/SmartCivic1.webp" alt="SmartCivic Dashboard" width="100%" />
+  <img src="./screenshots/SmartCivic1.png" alt="SmartCivic Dashboard" width="100%" />
 </div>
 
 ### 📝 Civic Issue Reporting
@@ -62,7 +62,7 @@ Explore reported civic issues, search complaints, and interact with community re
 Report local civic problems across 14 different categories through an intuitive interface.
 
 <div align="center">
-  <img src="./screenshots/SmartCivic2.webp" alt="SmartCivic Report Issue Page" width="100%" />
+  <img src="./screenshots/SmartCivic2.png" alt="SmartCivic Report Issue Page" width="100%" />
 </div>
 
 ---
