@@ -4,18 +4,25 @@ import categories from "../Components/Categories";
 import axios from "axios";
 import { useEffect, useState } from "react";
 import { useLocation } from "react-router-dom";
-import { FaCloudUploadAlt, FaCamera } from "react-icons/fa";
+import { FaCloudUploadAlt, FaCamera, FaMapMarkerAlt} from "react-icons/fa";
+import { FiAlertCircle, FiCrosshair } from "react-icons/fi";
+import { MdOutlineMyLocation } from "react-icons/md";
+import { AiOutlineLoading3Quarters } from "react-icons/ai";
+
+import { FaCheckCircle, FaSyncAlt } from "react-icons/fa";
 
 const Complain = () => {
   const API_URL = import.meta.env.VITE_API_URL;
   const loc = useLocation();
   const [sidebarOpen, setSidebarOpen] = useState(false);
+  const [locationLoading, setLocationLoading] = useState(false);
   const [photo, setPhoto] = useState(null);
   const [previewUrl, setPreviewUrl] = useState("");
   const [category, setCategory] = useState(
     loc.state ? loc.state.selectedCategory : ""
   );
   const [location, setLocation] = useState("");
+  const [accuracy, setAccuracy] = useState(null);
   const [description, setDescription] = useState("");
   const [submitted, setSubmitted] = useState(false);
   const [loading, setLoading] = useState(false);
@@ -81,7 +88,43 @@ const Complain = () => {
       setLoading(false);
     }
   };
+      const detectlocation = () => {
+        setLocationLoading(true);
+        navigator.geolocation.getCurrentPosition(async (position) => {
 
+          const latitude = position.coords.latitude;
+          const longitude = position.coords.longitude;
+          const Accuracy = position.coords.accuracy;
+
+          try {
+            const response = await axios.get(
+              `https://nominatim.openstreetmap.org/reverse?format=json&lat=${latitude}&lon=${longitude}&accept-language=en`
+            );
+
+           const address = response.data.address;
+
+                  setLocation(
+                    [
+                      address.neighbourhood,
+                      address.suburb,
+                      address.city || address.town || address.village,
+                      address.state_district || address.county,
+                      address.state
+                    ].filter(Boolean).join(", ")
+                  );
+            setAccuracy(Accuracy);
+
+          } catch (error) {
+            console.log(error.message);
+          } finally{
+             setLocationLoading(false);
+          }
+
+        },(error) => {
+        console.error(error.message);
+        setLocationLoading(false);
+      }, { timeout: 15000 });
+            };
   return (
     <div className="min-h-screen w-full bg-[#0d1015] pt-16 text-white">
       <Nav onMenuClick={() => setSidebarOpen(!sidebarOpen)} />
@@ -204,23 +247,74 @@ const Complain = () => {
               </div>
 
               <div className="mb-6">
-                <label
-                  htmlFor="location"
-                  className="mb-2 block text-sm font-semibold text-white"
-                >
-                  Location
-                </label>
+              <div className="mb-2 flex items-center justify-between">
+              <label
+                htmlFor="location"
+                className="text-sm font-semibold text-white"
+              >
+                Location
+              </label>
+
+              {location && (
+                <span className="flex items-center gap-1.5 text-xs font-medium text-green-400">
+                  <FaCheckCircle />
+                  GPS Captured
+                </span>
+              )}
+            </div>
+
+              <div className="relative">
+                <FaMapMarkerAlt className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-zinc-500" />
                 <input
                   type="text"
                   id="location"
                   name="location"
                   value={location}
-                  onChange={(e) => setLocation(e.target.value)}
-                  placeholder="Enter your location"
-                  required
-                  className="w-full rounded-lg border border-zinc-800 bg-[#0d1015] px-4 py-3 text-white outline-none transition placeholder:text-zinc-500 focus:border-amber-400"
+                  placeholder="Detect current location"
+                  readOnly
+                  className="w-full rounded-lg border border-zinc-800 bg-[#0d1015] pl-10 pr-28 py-3 text-white outline-none placeholder:text-zinc-500"
                 />
+
+                        <button
+          type="button"
+          onClick={detectlocation}
+          disabled={locationLoading}
+          aria-label="Detect current location"
+          className="absolute right-2 top-1/2 -translate-y-1/2 flex cursor-pointer items-center justify-center gap-2 rounded-md bg-amber-400/10 px-3 py-2 text-sm text-amber-400 transition hover:bg-amber-400/20 md:min-w-[100px]"
+        >
+          {locationLoading ? (
+            <AiOutlineLoading3Quarters className="animate-spin text-xl" />
+          ) : (
+            <>
+              {location ? (
+                <FaSyncAlt />
+              ) : (
+                <MdOutlineMyLocation className="text-xl" />
+              )}
+
+              <span className="hidden md:inline">
+                {location ? "Refresh" : "Detect"}
+              </span>
+            </>
+          )}
+        </button>
               </div>
+                              <p className={`mt-2 flex items-center gap-1.5 text-xs ${
+                  accuracy !== null ? "text-green-400" : "text-zinc-500"
+                }`}>
+                  {accuracy !== null ? (
+                    <>
+                      <FiCrosshair />
+                      Location accuracy: ±{Math.round(accuracy)} metres
+                    </>
+                  ) : (
+                    <>
+                      <FiAlertCircle />
+                      Enable location access to submit your report.
+                    </>
+                  )}
+                </p>
+            </div>
 
               <div className="mb-6">
                 <label

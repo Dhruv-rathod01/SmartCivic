@@ -257,7 +257,7 @@ const Login = () => {
 
       </main>
 
-      {/* MINIMAL FOOTER */}
+     
      <footer className="w-full max-w-[1280px] mx-auto flex flex-col items-center gap-1 text-xs text-zinc-500 sm:flex-row sm:justify-between">
   <span>© 2026 SmartCivic Platform</span>
 

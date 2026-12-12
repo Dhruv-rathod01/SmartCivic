@@ -5,6 +5,7 @@ import categories from "../Components/Categories";
 import { Link } from "react-router-dom";
 import { useState } from "react";
 
+
 const Report = () => {
   const [sidebarOpen, setSidebarOpen] = useState(false);
 
