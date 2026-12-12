@@ -6,8 +6,6 @@ import Sidebar from "../Components/Sidebar";
 import {
   FaSearch,
   FaMapMarkerAlt,
-  FaCalendarAlt,
-  FaUserCircle,
   FaFileAlt,
   FaTimes,
 } from "react-icons/fa";
@@ -200,78 +198,36 @@ const Home = () => {
                     return (
                       <article
                         key={item._id || idx}
-                        className="flex flex-col overflow-hidden rounded-xl border border-zinc-800 bg-[#131720] transition hover:border-amber-400/50"
+                        className="flex min-w-0 flex-col overflow-hidden rounded-xl border border-zinc-800 bg-[#131720] transition-colors hover:border-zinc-600"
                       >
-                        
-                        <div className="flex items-center justify-between gap-3 border-b border-zinc-800/80 px-5 py-3.5">
-                          <div className="flex min-w-0 items-center gap-2.5">
-                            <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-amber-400/30 bg-amber-400/15 text-xs font-bold text-amber-400">
+                        <div className="flex items-center justify-between gap-3 px-4 py-4">
+                          <div className="flex min-w-0 items-center gap-3">
+                            <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-zinc-800 text-sm font-semibold text-zinc-200">
                               {posterUsername.charAt(0).toUpperCase()}
                             </div>
                             <div className="min-w-0">
-                              <p className="truncate text-sm font-semibold text-white">
-                                @{posterUsername}
+                              <p className="truncate text-sm font-semibold text-zinc-100">@{posterUsername}</p>
+                              <p className="mt-0.5 text-xs text-zinc-400">
+                                {item.date || item.createdAt ? new Date(item.date || item.createdAt).toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" }) : "Recent"}
                               </p>
-                              {item.user?.name && item.user?.username && (
-                                <p className="truncate text-xs text-zinc-500">
-                                  {item.user.name}
-                                </p>
-                              )}
                             </div>
                           </div>
-
-                          <span
-                            className={`shrink-0 rounded-full px-3 py-1 text-xs font-semibold ${
-                              statusLabel === "Resolved"
-                                ? "bg-emerald-500/10 text-emerald-400"
-                                : statusLabel === "In Progress"
-                                ? "bg-sky-500/10 text-sky-400"
-                                : "bg-yellow-500/10 text-yellow-400"
-                            }`}
-                          >
+                          <span className={`inline-flex shrink-0 items-center gap-1.5 rounded-full px-2.5 py-1 text-xs font-medium ${statusLabel === "Resolved" ? "bg-emerald-500/10 text-emerald-400" : statusLabel === "In Progress" ? "bg-sky-500/10 text-sky-400" : "bg-amber-400/10 text-amber-400"}`}>
+                            <span className="h-1.5 w-1.5 rounded-full bg-current" />
                             {statusLabel}
                           </span>
                         </div>
-
-                        {/* Issue Photo */}
                         {item.photo ? (
-                          <img
-                            src={item.photo}
-                            alt={item.category || "Reported issue"}
-                            className="h-48 w-full object-cover"
-                          />
+                          <img src={item.photo} alt={item.category || "Reported issue"} loading="lazy" className="aspect-video w-full bg-[#0d1015] object-cover" />
                         ) : (
-                          <div className="flex h-48 w-full items-center justify-center bg-[#0d1015] text-zinc-600">
-                            <FaFileAlt className="text-4xl" />
-                          </div>
+                          <div className="flex aspect-video w-full items-center justify-center bg-[#0d1015] text-zinc-600"><FaFileAlt className="text-3xl" /></div>
                         )}
-
-                        {/* Card Details */}
-                        <div className="flex flex-1 flex-col justify-between p-5">
-                          <div>
-                            <h3 className="text-xl font-bold text-white">
-                              {item.category}
-                            </h3>
-
-                            <p className="mt-2 line-clamp-3 text-sm leading-6 text-zinc-400">
-                              {item.description}
-                            </p>
-                          </div>
-
-                          <div className="mt-5 flex flex-wrap items-center justify-between gap-2 border-t border-zinc-800/80 pt-3.5 text-sm text-zinc-400">
-                            <span className="inline-flex items-center">
-                              <FaMapMarkerAlt className="mr-2 shrink-0 text-amber-400" />
-                              {item.location}
-                            </span>
-
-                            <span className="inline-flex items-center text-xs text-zinc-500">
-                              <FaCalendarAlt className="mr-1.5 shrink-0 text-amber-400" />
-                              {item.date || item.createdAt
-                                ? new Date(
-                                    item.date || item.createdAt
-                                  ).toLocaleDateString("en-IN")
-                                : "Recent"}
-                            </span>
+                        <div className="flex flex-1 flex-col p-4 sm:p-5">
+                          <h3 className="text-lg font-semibold leading-snug tracking-tight text-zinc-100">{item.category}</h3>
+                          <p className="mt-2 mb-5 line-clamp-3 break-words text-sm leading-6 text-zinc-400">{item.description}</p>
+                          <div className="mt-auto flex items-start gap-2.5 border-t border-zinc-800 pt-3.5 text-xs leading-5 text-zinc-400">
+                            <FaMapMarkerAlt className="mt-1 shrink-0 text-zinc-500" />
+                            <span className="min-w-0 break-words">{item.location || "Location unavailable"}</span>
                           </div>
                         </div>
                       </article>
