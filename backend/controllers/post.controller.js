@@ -15,13 +15,37 @@ const createPost = async (req, res) => {
             });
         }
 
-        let { description, category, location } = req.body;
+        let { description, category, location, latitude, longitude } = req.body;
+         if (!location?.trim() || !latitude?.trim() || !longitude?.trim()) {
+            return res.status(400).json({
+                success: false,
+                message: "GPS location is required"
+            });
+        }
+         latitude = Number(latitude);
+        longitude = Number(longitude);
+
+         if (
+            !Number.isFinite(latitude) ||
+            !Number.isFinite(longitude) ||
+            latitude < -90 || latitude > 90 ||
+            longitude < -180 || longitude > 180
+        ) {
+            return res.status(400).json({
+                success: false,
+                message: "Invalid GPS coordinates"
+            });
+        }
 
         let post = await postModel.create({
             user: user._id,
             description,
             category,
             location,
+             coordinates: {
+                type: "Point",
+                coordinates: [longitude, latitude]
+            },
             photo: req.file ? req.file.path : ""
         });
 
@@ -85,14 +109,22 @@ const likePost = async (req, res) => {
 };
  
 const home = async (req, res) => {
-    
     try {
-
         const posts = await postModel
             .find()
             .populate("user", "name username")
-            .sort({ date: -1 });
+            .sort({ date: -1 })
+            .lean();
 
+       
+        posts.forEach((post) => {
+            if (post.coordinates?.coordinates?.length === 2) {
+                post.coordinates.coordinates =
+                    post.coordinates.coordinates.map(
+                        (value) => Number(value.toFixed(3))
+                    );
+            }
+        });
 
         return res.status(200).json({
             success: true,
