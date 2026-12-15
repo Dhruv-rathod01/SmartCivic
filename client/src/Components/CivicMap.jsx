@@ -9,7 +9,13 @@ import { useEffect } from "react";
 import { useMap } from "react-leaflet";
 import L from "leaflet";
 import { renderToStaticMarkup } from "react-dom/server";
+import "leaflet.markercluster";
 
+import { useState } from "react";
+import {
+    LeafletContext,
+    useLeafletContext
+} from "@react-leaflet/core";
 import {
     FaTrash,
     FaTint,
@@ -148,6 +154,48 @@ const AutoCenterMap = ({ reports }) => {
 
     return null;
 };
+const ClusterGroup = ({ children }) => {
+    const map = useMap();
+    const [clusterGroup] = useState(() =>
+        L.markerClusterGroup({
+            maxClusterRadius: 45,
+            spiderfyOnMaxZoom: true,
+            showCoverageOnHover: false,
+            zoomToBoundsOnClick: true,
+
+            iconCreateFunction: (cluster) => {
+                return L.divIcon({
+                    html: `<div class="civic-cluster">
+                        ${cluster.getChildCount()}
+                    </div>`,
+                    className: "custom-civic-cluster",
+                    iconSize: [42, 42]
+                });
+            }
+        })
+    );
+
+    useEffect(() => {
+        map.addLayer(clusterGroup);
+
+        return () => {
+            map.removeLayer(clusterGroup);
+        };
+    }, [map, clusterGroup]);
+
+    const context = useLeafletContext();
+
+    return (
+        <LeafletContext.Provider
+            value={{
+                ...context,
+                layerContainer: clusterGroup
+            }}
+        >
+            {children}
+        </LeafletContext.Provider>
+    );
+};
 const CivicMap = ({ reports = [] }) => {
     return (
         <div className="mt-6 overflow-hidden rounded-xl border border-zinc-800">
@@ -163,6 +211,7 @@ const CivicMap = ({ reports = [] }) => {
                     attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
                     url="https://tile.openstreetmap.org/{z}/{x}/{y}.png"
                 />
+                <ClusterGroup>
 
                 {reports.map((item) => {
                     const coords = item.coordinates?.coordinates;
@@ -174,7 +223,7 @@ const CivicMap = ({ reports = [] }) => {
                     ) {
                         return null;
                     }
-
+                    
                     const [longitude, latitude] = coords;
 
                     return (
@@ -262,8 +311,11 @@ const CivicMap = ({ reports = [] }) => {
                             </Popup>
 
                         </Marker>
+                       
+
                     );
                 })}
+                 </ClusterGroup>
 
             </MapContainer>
 
