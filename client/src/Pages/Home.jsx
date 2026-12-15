@@ -9,7 +9,8 @@ import {
   FaFileAlt,
   FaTimes,
 } from "react-icons/fa";
-
+import CivicMap from "../Components/CivicMap";
+import { FaThLarge, FaMapMarkedAlt } from "react-icons/fa";
 
 const Home = () => {
    
@@ -18,6 +19,7 @@ const Home = () => {
   const [reports, setReports] = useState([]);
   const [searchQuery, setSearchQuery] = useState("");
   const [activeSearch, setActiveSearch] = useState("");
+  const [viewMode, setViewMode] = useState("feed");
 
   const navigate = useNavigate();
   const API_URL = import.meta.env.VITE_API_URL;
@@ -156,29 +158,65 @@ const Home = () => {
               </form>
 
               {/* Feed Header */}
-              <div className="mt-10 flex flex-wrap items-center justify-between gap-3">
-                <h2 className="text-2xl font-bold md:text-3xl">
-                  Recent Issues
-                </h2>
+            <div className="mt-10 flex flex-wrap items-center justify-between gap-3">
 
-                <div className="flex items-center gap-3 text-sm text-zinc-400">
-                  {queryTerm && (
-                    <span>
-                      Matching{" "}
-                      <span className="font-medium text-amber-400">
-                        “{activeSearch || searchQuery}”
-                      </span>
-                    </span>
-                  )}
-                  <span>
-                    {filteredReports.length}{" "}
-                    {filteredReports.length === 1 ? "issue" : "issues"}
-                  </span>
-                </div>
+            <div className="flex flex-wrap items-center gap-3 md:gap-5">
+
+              <h2 className="text-2xl font-bold md:text-3xl">
+                Recent Issues
+              </h2>
+
+              <div className="flex items-center gap-1 rounded-xl border border-zinc-800 bg-[#131720] p-1">
+
+                <button
+                  onClick={() => setViewMode("feed")}
+                  className={`flex cursor-pointer items-center gap-2 rounded-lg px-3 py-2 text-xs font-medium transition md:px-4 md:text-sm ${
+                    viewMode === "feed"
+                      ? "bg-amber-400 text-black"
+                      : "text-zinc-400 hover:text-white"
+                  }`}
+                >
+                  <FaThLarge />
+                  Feed
+                </button>
+
+                <button
+                  onClick={() => setViewMode("map")}
+                  className={`flex cursor-pointer items-center gap-2 rounded-lg px-3 py-2 text-xs font-medium transition md:px-4 md:text-sm ${
+                    viewMode === "map"
+                      ? "bg-amber-400 text-black"
+                      : "text-zinc-400 hover:text-white"
+                  }`}
+                >
+                  <FaMapMarkedAlt />
+                  Map
+                </button>
+
               </div>
 
+            </div>
+
+            <div className="flex items-center gap-3 text-sm text-zinc-400">
+              {queryTerm && (
+                <span>
+                  Matching{" "}
+                  <span className="font-medium text-amber-400">
+                    “{activeSearch || searchQuery}”
+                  </span>
+                </span>
+              )}
+
+              <span>
+                {filteredReports.length}{" "}
+                {filteredReports.length === 1 ? "issue" : "issues"}
+              </span>
+            </div>
+
+          </div>
+
               {/* Community Reports Grid */}
-              {filteredReports.length === 0 ? (
+              {viewMode=== "map" ? 
+              <CivicMap reports={filteredReports} /> : filteredReports.length === 0 ? (
                 <div className="mt-5 rounded-xl border border-zinc-800 bg-[#131720] p-8 text-center text-sm text-zinc-400">
                   {queryTerm
                     ? `No issues match "${activeSearch || searchQuery}".`

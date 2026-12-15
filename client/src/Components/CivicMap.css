@@ -1,0 +1,57 @@
+
+/* Custom category marker */
+
+.custom-civic-marker {
+    background: transparent;
+    border: none;
+}
+
+.civic-icon-circle {
+    width: 36px;
+    height: 36px;
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 2px solid white;
+    border-radius: 50%;
+    color: white;
+    font-size: 16px;
+    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.35);
+    cursor: pointer;
+    transition: transform 0.2s ease;
+}
+
+.civic-icon-circle:hover {
+    transform: scale(1.15);
+}
+
+
+/* Dark popup card */
+
+.civic-popup .leaflet-popup-content-wrapper {
+    background: #131720;
+    color: white;
+    border: 1px solid #27272a;
+    border-radius: 14px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+}
+
+.civic-popup .leaflet-popup-tip {
+    background: #131720;
+}
+
+.civic-popup .leaflet-popup-content {
+    margin: 12px;
+}
+
+.civic-popup .leaflet-popup-close-button {
+    background: #0d1015 !important;
+    color: white !important;
+    border-radius: 50%;
+    margin: 6px;
+}
+
+.civic-popup .leaflet-popup-close-button:hover {
+    background: #ef4444 !important;
+}

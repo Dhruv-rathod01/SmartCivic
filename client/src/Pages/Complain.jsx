@@ -16,6 +16,7 @@ const Complain = () => {
   const loc = useLocation();
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const [locationLoading, setLocationLoading] = useState(false);
+  const [coordinates, setCoordinates] = useState(null);
   const [photo, setPhoto] = useState(null);
   const [previewUrl, setPreviewUrl] = useState("");
   const [category, setCategory] = useState(
@@ -43,88 +44,114 @@ const Complain = () => {
     audio.volume = 1.0;
     audio.play().catch(() => {});
   };
-
-  const handleSubmit = async (e) => {
+const handleSubmit = async (e) => {
     e.preventDefault();
 
-    try {
-      setLoading(true);
-      setError("");
-
-      const formData = new FormData();
-      formData.append("category", category);
-      formData.append("description", description);
-      formData.append("location", location);
-
-      if (photo) {
-        formData.append("photo", photo);
-      }
-
-      const response = await axios.post(`${API_URL}/post`, formData, {
-        withCredentials: true,
-      });
-
-      if (response.data.success === true) {
-        playClickSound();
-        setSubmitted(true);
-        setPhoto(null);
-        setCategory("");
-        setLocation("");
-        setDescription("");
-
-        const issueInput = document.getElementById("issuePhoto");
-        const cameraInput = document.getElementById("cameraPhoto");
-        if (issueInput) issueInput.value = "";
-        if (cameraInput) cameraInput.value = "";
-
-        setTimeout(() => {
-          setSubmitted(false);
-        }, 3000);
-      }
-    } catch (err) {
-      console.log(err.response?.data?.message || err.message);
-      setError(err.response?.data?.message || "Report submission failed.");
-    } finally {
-      setLoading(false);
+    if (locationLoading || !coordinates || !location.trim()) {
+        setError("Please detect your location first.");
+        return;
     }
-  };
-      const detectlocation = () => {
-        setLocationLoading(true);
-        navigator.geolocation.getCurrentPosition(async (position) => {
 
-          const latitude = position.coords.latitude;
-          const longitude = position.coords.longitude;
-          const Accuracy = position.coords.accuracy;
+    try {
+        setLoading(true);
+        setError("");
 
-          try {
+        const formData = new FormData();
+        formData.append("category", category);
+        formData.append("description", description);
+        formData.append("location", location);
+
+        
+        formData.append("latitude", coordinates.latitude);
+        formData.append("longitude", coordinates.longitude);
+
+        if (photo) {
+            formData.append("photo", photo);
+        }
+
+        const response = await axios.post(`${API_URL}/post`, formData, {
+            withCredentials: true,
+        });
+
+        if (response.data.success === true) {
+            playClickSound();
+            setSubmitted(true);
+            setPhoto(null);
+            setCategory("");
+            setLocation("");
+            setDescription("");
+
+           
+            setCoordinates(null);
+            setAccuracy(null);
+
+            const issueInput = document.getElementById("issuePhoto");
+            const cameraInput = document.getElementById("cameraPhoto");
+
+            if (issueInput) issueInput.value = "";
+            if (cameraInput) cameraInput.value = "";
+
+            setTimeout(() => {
+                setSubmitted(false);
+            }, 3000);
+        }
+    } catch (err) {
+        console.log(err.response?.data?.message || err.message);
+        setError(err.response?.data?.message || "Report submission failed.");
+    } finally {
+        setLoading(false);
+    }
+};
+     const detectlocation = () => {
+    setLocationLoading(true);
+
+    
+    setCoordinates(null);
+    setLocation("");
+    setAccuracy(null);
+
+    navigator.geolocation.getCurrentPosition(async (position) => {
+
+        const latitude = position.coords.latitude;
+        const longitude = position.coords.longitude;
+        const Accuracy = position.coords.accuracy;
+
+        try {
             const response = await axios.get(
-              `https://nominatim.openstreetmap.org/reverse?format=json&lat=${latitude}&lon=${longitude}&accept-language=en`
+                `https://nominatim.openstreetmap.org/reverse?format=json&lat=${latitude}&lon=${longitude}&accept-language=en`
             );
 
-           const address = response.data.address;
+            const address = response.data.address;
 
-                  setLocation(
-                    [
-                      address.neighbourhood,
-                      address.suburb,
-                      address.city || address.town || address.village,
-                      address.state_district || address.county,
-                      address.state
-                    ].filter(Boolean).join(", ")
-                  );
+            setLocation(
+                [
+                    address.neighbourhood,
+                    address.suburb,
+                    address.city || address.town || address.village,
+                    address.state_district || address.county,
+                    address.state
+                ].filter(Boolean).join(", ")
+            );
+
             setAccuracy(Accuracy);
 
-          } catch (error) {
-            console.log(error.message);
-          } finally{
-             setLocationLoading(false);
-          }
+           
+            setCoordinates({
+                latitude: latitude,
+                longitude: longitude
+            });
 
-        },(error) => {
+        } catch (error) {
+            console.log(error.message);
+        } finally {
+            setLocationLoading(false);
+        }
+
+    }, (error) => {
         console.error(error.message);
         setLocationLoading(false);
-      }, { timeout: 15000 });
-            };
+    }, { timeout: 15000 });
+};
   return (
     <div className="min-h-screen w-full bg-[#0d1015] pt-16 text-white">
       <Nav onMenuClick={() => setSidebarOpen(!sidebarOpen)} />
