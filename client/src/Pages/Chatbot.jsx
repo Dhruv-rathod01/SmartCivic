@@ -1,5 +1,7 @@
 import axios from "axios";
 import { useState, useEffect, useRef } from "react";
+import { Capacitor } from "@capacitor/core";
+import { SpeechRecognition as NativeSpeechRecognition } from "@capacitor-community/speech-recognition";
 import Nav from "../Components/Nav";
 import Sidebar from "../Components/Sidebar";
 import { BsWechat } from "react-icons/bs";
@@ -102,46 +104,102 @@ useEffect(() => {
     setMessages([initialMessage]);
     setInput("");
   };
-    const startListening = ()=>{
-      const SpeechRecognition = 
-       window.SpeechRecognition ||
-    window.webkitSpeechRecognition;
-     if(!SpeechRecognition){
-      alert("Voice input is not supported in this browser.");
-     }
-     if(listening) return true;
-     const recognition = new SpeechRecognition();
-     recognition.lang = "en-IN";
-     recognition.continuous = false;
-     recognition.interimResults = false;
-     recognition.onstart = () => {
+   const startListening = async () => {
+
+    if (listening) return;
+
+    // Android App
+    if (Capacitor.isNativePlatform()) {
+
+        try {
+            setListening(true);
+
+            const { available } =
+                await NativeSpeechRecognition.available();
+
+            if (!available) {
+                alert("Speech recognition is not available.");
+                return;
+            }
+
+            const permission =
+                await NativeSpeechRecognition.requestPermissions();
+
+            if (permission.speechRecognition !== "granted") {
+                alert("Please allow microphone permission.");
+                return;
+            }
+
+            const result = await NativeSpeechRecognition.start({
+                language: "en-IN",
+                maxResults: 1,
+                prompt: "Speak now...",
+                partialResults: false,
+                popup: true
+            });
+
+            if (result.matches?.length > 0) {
+                setInput(result.matches[0]);
+            }
+
+        } catch (error) {
+            console.error(error);
+            alert("Voice input failed. Please try again.");
+        } finally {
+            setListening(false);
+        }
+
+        return;
+    }
+
+    // Existing Website Logic
+    const SpeechRecognition =
+        window.SpeechRecognition ||
+        window.webkitSpeechRecognition;
+
+    if (!SpeechRecognition) {
+        alert("Voice input is not supported in this browser.");
+        return;
+    }
+
+    const recognition = new SpeechRecognition();
+
+    recognition.lang = "en-IN";
+    recognition.continuous = false;
+    recognition.interimResults = false;
+
+    recognition.onstart = () => {
         setListening(true);
+
         const audio = new Audio("/audio/mic-start.wav");
         audio.volume = 0.5;
         audio.play().catch(console.error);
-      };
-      recognition.onresult = (event) => {
-    const transcript = event.results[0][0].transcript;
-    setInput(transcript);
-  };
+    };
 
-  recognition.onend = () => {
-    setListening(false);
-  };
+    recognition.onresult = (event) => {
+        const transcript = event.results[0][0].transcript;
+        setInput(transcript);
+    };
 
-  recognition.onerror = (event) => {
-     
-    setListening(false);
-     if (event.error === "network" ||
-      event.error === "service-not-allowed") {
-    alert("Voice input is unavailable. Please try Google Chrome.");
-  } else if (event.error === "not-allowed") {
-    alert("Please allow microphone permission.");
-  }
-  };
+    recognition.onend = () => {
+        setListening(false);
+    };
 
-  recognition.start();
-    }
+    recognition.onerror = (event) => {
+        setListening(false);
+
+        if (
+            event.error === "network" ||
+            event.error === "service-not-allowed"
+        ) {
+            alert("Voice input is unavailable. Please try Google Chrome.");
+        } else if (event.error === "not-allowed") {
+            alert("Please allow microphone permission.");
+        }
+    };
+
+    recognition.start();
+};
   return (
     <div className="min-h-screen w-full bg-[#0d1015] pt-16 text-white">
       <Nav onMenuClick={() => setSidebarOpen(!sidebarOpen)} />

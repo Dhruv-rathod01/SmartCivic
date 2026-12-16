@@ -1,5 +1,7 @@
 import Nav from "../Components/Nav";
 import Sidebar from "../Components/Sidebar";
+import { Capacitor } from "@capacitor/core";
+import { Geolocation } from "@capacitor/geolocation";
 import categories from "../Components/Categories";
 import axios from "axios";
 import { useEffect, useState } from "react";
@@ -102,55 +104,80 @@ const handleSubmit = async (e) => {
         setLoading(false);
     }
 };
-     const detectlocation = () => {
+    const detectlocation = async () => {
+       
+      setError("");
     setLocationLoading(true);
 
-    
     setCoordinates(null);
     setLocation("");
     setAccuracy(null);
 
-    navigator.geolocation.getCurrentPosition(async (position) => {
+    try {
+        let position;
+
+        if (Capacitor.isNativePlatform()) {
+
+            const permission = await Geolocation.requestPermissions();
+
+            if (
+                permission.location !== "granted" &&
+                permission.coarseLocation !== "granted"
+            ) {
+                throw new Error("Location permission denied");
+            }
+
+            position = await Geolocation.getCurrentPosition({
+                enableHighAccuracy: true,
+                timeout: 15000
+            });
+
+        } else {
+
+            position = await new Promise((resolve, reject) => {
+                navigator.geolocation.getCurrentPosition(
+                    resolve,
+                    reject,
+                    { timeout: 15000 }
+                );
+            });
+
+        }
 
         const latitude = position.coords.latitude;
         const longitude = position.coords.longitude;
         const Accuracy = position.coords.accuracy;
 
-        try {
-            const response = await axios.get(
-                `https://nominatim.openstreetmap.org/reverse?format=json&lat=${latitude}&lon=${longitude}&accept-language=en`
-            );
+        const response = await axios.get(
+            `https://nominatim.openstreetmap.org/reverse?format=json&lat=${latitude}&lon=${longitude}&accept-language=en`,
+            { timeout: 15000 }
+        );
 
-            const address = response.data.address;
+        const address = response.data.address;
 
-            setLocation(
-                [
-                    address.neighbourhood,
-                    address.suburb,
-                    address.city || address.town || address.village,
-                    address.state_district || address.county,
-                    address.state
-                ].filter(Boolean).join(", ")
-            );
+        setLocation(
+            [
+                address.neighbourhood,
+                address.suburb,
+                address.city || address.town || address.village,
+                address.state_district || address.county,
+                address.state
+            ].filter(Boolean).join(", ")
+        );
 
-            setAccuracy(Accuracy);
+        setAccuracy(Accuracy);
 
-           
-            setCoordinates({
-                latitude: latitude,
-                longitude: longitude
-            });
+        setCoordinates({
+            latitude: latitude,
+            longitude: longitude
+        });
 
-        } catch (error) {
-            console.log(error.message);
-        } finally {
-            setLocationLoading(false);
-        }
-
-    }, (error) => {
-        console.error(error.message);
-        setLocationLoading(false);
-    }, { timeout: 15000 });
+   }  catch (error) {
+    console.error(error);
+    setError(error.message || "Location detection failed");
+} finally {
+    setLocationLoading(false);
+}
 };
   return (
     <div className="min-h-screen w-full bg-[#0d1015] pt-16 text-white">
