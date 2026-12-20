@@ -172,12 +172,16 @@ const ForgotPassword = () => {
         </section>
 
       </main>
+<footer className="w-full max-w-[1280px] mx-auto flex flex-col items-center gap-1 text-xs text-zinc-500 sm:flex-row sm:justify-between">
+  <span>© 2026 SmartCivic Platform</span>
 
-      {/* MINIMAL FOOTER */}
-      <footer className="w-full max-w-[1280px] mx-auto flex items-center justify-between text-xs text-zinc-500">
-        <span>© 2026 SmartCivic Platform</span>
-        <span>Built for better neighbourhoods</span>
-      </footer>
+  <span>
+    Designed & Developed by{" "}
+    <span className="font-medium text-amber-400">
+      Dhruv Rathore
+    </span>
+  </span>
+</footer>
     </div>
   );
 };
