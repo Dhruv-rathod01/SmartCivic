@@ -2,7 +2,12 @@ const bcrypt = require("bcrypt");
 const jwt = require("jsonwebtoken");
 
 const userModel = require("../models/user");
-
+const {
+    generateOTP,
+    hashOTP,
+    sendOTP,
+    OTP_EXPIRY
+} = require("../utils/otp");
 
 const login = async (req, res) => {
 
@@ -66,7 +71,9 @@ const register = async (req, res) => {
     let existingUser = await userModel.findOne({ email });
 
     if (existingUser) {
-        return res.status(409).json({message: "User already exists"});
+        return res.status(409).json({
+            message: "User already exists"
+        });
     }
 
     bcrypt.genSalt(10, async (err, salt) => {
@@ -78,7 +85,8 @@ const register = async (req, res) => {
                 username,
                 name,
                 email,
-                password: hash
+                password: hash,
+                isVerified: true
 
             });
 
@@ -90,16 +98,16 @@ const register = async (req, res) => {
                 process.env.JWT_SECRET
             );
 
-      res.cookie("token", token, {
-    httpOnly: true,
-    secure: process.env.NODE_ENV === "production",
-    sameSite: "lax"
-});
+            res.cookie("token", token, {
+                httpOnly: true,
+                secure: process.env.NODE_ENV === "production",
+                sameSite: "lax"
+            });
 
-          return res.status(200).json({
-        success: true,
-        message: "Registration successful"
-      });
+            return res.status(200).json({
+                success: true,
+                message: "Registration successful"
+            });
 
         });
 
